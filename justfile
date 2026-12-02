@@ -10,9 +10,9 @@ configure preset="debug":
 build preset="debug": (configure preset)
     cmake --build --preset {{preset}}
 
-# Build and run all tests
-test: (build "debug")
-    ctest --preset debug
+# Build and run all tests: just test, or just test asan
+test preset="debug": (build preset)
+    ctest --preset {{preset}}
 
 # Build and run one day: just run 1, or just run 1 release
 run day preset="debug": (build preset)
