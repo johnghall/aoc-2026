@@ -23,7 +23,10 @@ jobs:
       - uses: actions/checkout@v7
       - run: pipx install clang-tidy==23.1.6
       - run: cmake --preset debug
-      - run: run-clang-tidy.py -clang-tidy-binary ~/.local/bin/clang-tidy -p build/debug -quiet days/
+      - run: |
+          bin="$(pipx environment --value PIPX_BIN_DIR)"
+          "$bin/clang-tidy" --version
+          "$bin/run-clang-tidy.py" -clang-tidy-binary "$bin/clang-tidy" -p build/debug -quiet days/
 
   build:
     name: ${{ matrix.name }}
