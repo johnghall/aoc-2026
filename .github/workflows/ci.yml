@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  format:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx install clang-format==23.1.5
+      - run: git ls-files '*.cpp' '*.hpp' | xargs clang-format --dry-run --Werror
+
+  lint:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx install clang-tidy==23.1.6
+      - run: cmake --preset debug
+      - run: run-clang-tidy.py -clang-tidy-binary ~/.local/bin/clang-tidy -p build/debug -quiet days/
+
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: gcc debug, cxx: g++, preset: debug }
+          - { name: clang debug, cxx: clang++-22, preset: debug }
+          - { name: gcc asan, cxx: g++, preset: asan }
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: cmake --workflow --preset ${{ matrix.preset }}
