@@ -1,0 +1,13 @@
+# Advent of Code asks that puzzle inputs and text stay out of public repos
+inputs/
+input*.txt
+
+# Build output
+build/
+out/
+
+# Editor and OS clutter
+.vscode/
+.idea/
+*.swp
+.DS_Store
