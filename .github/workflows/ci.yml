@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: pipx install clang-format==23.1.5
-      - run: git ls-files '*.cpp' '*.hpp' | xargs clang-format --dry-run --Werror
+      - run: git ls-files '*.cpp' '*.hpp' | xargs -r clang-format --dry-run --Werror
 
   lint:
     runs-on: ubuntu-26.04
@@ -26,7 +26,7 @@ jobs:
       - run: |
           bin="$(pipx environment --value PIPX_BIN_DIR)"
           "$bin/clang-tidy" --version
-          "$bin/run-clang-tidy.py" -clang-tidy-binary "$bin/clang-tidy" -p build/debug -quiet days/
+          "$bin/run-clang-tidy.py" -clang-tidy-binary "$bin/clang-tidy" -p build/debug -quiet days/ lib/
 
   build:
     name: ${{ matrix.name }}

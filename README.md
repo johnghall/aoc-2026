@@ -17,4 +17,6 @@ Tested with:
 
 ## Development
 
-After cloning, run `just setup` once to enable the pre-commit format check. `just` lists every recipe; the common ones are `just test`, `just run <day>`, `just lint` and `just format`.
+After cloning, run `just setup` once to enable the pre-commit format check. `just` lists every recipe; the common ones are `just new <day>` (start a day from `templates/day`), `just test`, `just run <day>` (runs on `inputs/dayNN.txt`), `just lint` and `just format`.
+
+Each day defines `aoc::part1` and `aoc::part2` (declared in `lib/aoc/solution.hpp`) in `days/dayNN/dayNN.cpp`, with example tests in `dayNN_test.cpp`. A shared runner in `lib/` reads the input and prints both answers.
