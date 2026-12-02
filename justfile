@@ -21,3 +21,15 @@ run day preset="debug": (build preset)
 # Configure, build and test from scratch, the way CI will
 check:
     cmake --workflow --preset debug --fresh
+
+# Reformat every tracked C++ file
+format:
+    git ls-files '*.cpp' '*.hpp' | xargs clang-format -i
+
+# Fail if any file isn't formatted (what CI runs)
+format-check:
+    git ls-files '*.cpp' '*.hpp' | xargs clang-format --dry-run --Werror
+
+# Run clang-tidy over the project
+lint: (build "debug")
+    run-clang-tidy -p build/debug -quiet days/
