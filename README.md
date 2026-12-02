@@ -11,4 +11,10 @@ Tested with:
 - GCC 16.2 or Clang 23.1
 - CMake 4.5
 - Ninja 1.13
-- ccache 4.14 (optional)
+- clang-format and clang-tidy 23
+- just 1.59
+- ccache 4.14 (optional, used automatically when installed)
+
+## Development
+
+After cloning, run `just setup` once to enable the pre-commit format check. `just` lists every recipe; the common ones are `just test`, `just run <day>`, `just lint` and `just format`.

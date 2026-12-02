@@ -1,0 +1,6 @@
+#!/bin/sh
+# Block commits with unformatted C++. Fix with: just format
+git ls-files '*.cpp' '*.hpp' | xargs clang-format --dry-run --Werror || {
+  echo "pre-commit: code isn't formatted; run 'just format' and stage the changes" >&2
+  exit 1
+}

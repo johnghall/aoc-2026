@@ -2,6 +2,10 @@
 default:
     @just --list
 
+# One-time setup after cloning: enable the repo's git hooks
+setup:
+    git config core.hooksPath .githooks
+
 # Configure the preset if its build folder doesn't exist yet
 configure preset="debug":
     @[ -d build/{{preset}} ] || cmake --preset {{preset}}
