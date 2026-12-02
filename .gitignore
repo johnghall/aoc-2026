@@ -6,6 +6,10 @@ input*.txt
 build/
 out/
 
+# Personal CMake presets and clangd's index
+CMakeUserPresets.json
+.cache/
+
 # Editor and OS clutter
 .vscode/
 .idea/
