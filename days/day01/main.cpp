@@ -1,4 +1,4 @@
+#include "day01.hpp"
 #include <print>
-using namespace std;
 
-int main() { std::print("Hello world"); }
+int main() { std::print("{}", greeting("test")); }
